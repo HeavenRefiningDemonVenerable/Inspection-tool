@@ -1,0 +1,11 @@
+item,words,expected_rating,why
+Kitchen: Tap,um okay so the tap I'd give it a two there's a slow drip from a worn washer,2,rating as a word
+Living room: Walls,rating 4 six small nail holes from pictures,4,rating as a digit
+Bedroom: Closet,three no wait make that four the closet is fine,4,person corrects themselves
+Bathroom: Ceiling,there's a big brown water stain about 30 cm wide,none,no rating said
+Balcony: Floor,I couldn't check this one it's covered in snow,none,not checked
+Entrance: Smoke alarm,unsafe the alarm is gone only the bracket is left,1,rating as a scale word
+Bedroom: Door,it was a four when they moved in now it's a two there is a hole in it,2,old and new rating
+Kitchen: Cabinets,two doors are loose and one handle is missing,none,numbers that are not ratings
+Laundry closet: Washer and dryer,good light scratches on the lid,4,scale word
+Bathroom: Towel bar,it looks terrible pulled right out of the wall two large holes,none,bad condition but no rating

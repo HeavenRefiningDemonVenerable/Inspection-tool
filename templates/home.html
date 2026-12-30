@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% import "_parts.html" as p with context %}
+{% block title %}Move-in record{% endblock %}
+{% block content %}
+<h1>{{ config.PROPERTY }}</h1>
+<p class="lead">Moved in {{ config.MOVE_IN_DATE }}. Moved out {{ config.MOVE_OUT_DATE }}. Pick a room to enter its move-out.</p>
+{% if phone_address %}<p class="hint wide">To use a phone on the same Wi-Fi, open <strong>{{ phone_address }}</strong></p>{% endif %}
+{% for name, items in rooms.items() %}
+{% set done = items|selectattr('move_out')|list|length %}
+<section class="room">
+  <header><div><h2>{{ name }}</h2><p>{% if done == items|length %}Move-out entered{% elif done %}{{ done }} of {{ items|length }} entered{% else %}{{ items|length }} item{{ 's' if items|length != 1 }}, move-out not entered{% endif %}</p></div>
+  <a class="button {{ 'quiet' if done == items|length }}" href="{{ url_for('room', number=loop.index0) }}">{{ 'Edit' if done == items|length else 'Enter move-out' }}</a></header>
+  <ul class="record">
+  {% for item in items %}
+    <li><div><strong>{{ item.name }}</strong><p>{{ item.age }}{% if item.note %}. {{ item.note }}{% endif %}</p>{% if item.rating_problem %}<p class="error">{{ item.rating_problem }}</p>{% endif %}</div>{{ p.rating(item.rating) }}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

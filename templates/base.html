@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Inspection{% endblock %}</title>
+<style>{{ stylesheet()|safe }}</style>
+</head>
+<body>
+{% if not saved_copy %}
+<nav>
+  <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Rooms</a>
+  <a href="/review" {% if request.path == '/review' %}aria-current="page"{% endif %}>Review</a>
+  <a href="/report" {% if request.path == '/report' %}aria-current="page"{% endif %}>Report</a>
+</nav>
+{% endif %}
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% import "_parts.html" as p with context %}
+{% block title %}Review changes{% endblock %}
+{% block content %}
+<h1>What changed</h1>
+<p class="lead">{{ totals.worse }} got worse, {{ totals.better }} got better, {{ totals.same }} kept the same rating, {{ totals.cant_compare }} can't be compared{% if totals.not_entered %}, {{ totals.not_entered }} not entered yet{% endif %}.</p>
+{% set urgent = items|selectattr('urgent')|list %}
+{% if urgent %}<div class="notice bad"><strong>Unsafe, deal with these first:</strong> {% for i in urgent %}<a href="#item{{ i.id }}">{{ i.room }}, {{ i.name|lower }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}
+{% if waiting %}
+<form method="post" action="/suggest" class="ask"><p>{{ waiting }} item{{ 's need' if waiting != 1 else ' needs' }} a suggested label. Item names, ages, ratings and notes are sent to Claude, made by Anthropic. This button doesn't send photos.</p><button class="button">Suggest labels</button></form>
+{% elif totals.worse %}<p class="hint wide">{{ totals.to_label }} label{{ 's' if totals.to_label != 1 }} still to choose. The AI only suggests. The report uses the label you choose.</p>{% endif %}
+{% if photos_waiting %}
+<form method="post" action="/cross-check" class="ask"><p>{{ photos_waiting }} item{{ 's have' if photos_waiting != 1 else ' has' }} a move-out photo to cross-check. The photos, item names and move-out notes are sent to Claude, made by Anthropic.</p><button class="button">Cross-check photos</button></form>
+{% endif %}
+{% set flagged = items|selectattr('photo_flag')|list %}
+{% if flagged %}<div class="notice check"><strong>Photo cross-check, look at these:</strong><ul>{% for i in flagged %}<li><a href="#item{{ i.id }}">{{ i.room }}, {{ i.name|lower }}</a>: {{ photo_status[i.photo_check.status]|lower }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% for name, list in rooms.items() %}
+{% set number = loop.index0 %}
+{% set shown = list|selectattr('show')|sort(attribute='photo_flag', reverse=true) %}
+<section class="reviewroom"><h2>{{ name }}</h2>
+{% for item in shown|sort(attribute='urgent', reverse=true) %}
+<article id="item{{ item.id }}">
+  <h3>{{ item.name }} <small>{{ item.age }}</small></h3><div class="badges">{{ p.badge(item) }}</div>
+  {{ p.before_after(item) }}
+  {{ p.photos(item, photo_url) }}
+  {% set c = item.photo_check %}
+  {% if c %}<div class="photocheck{{ ' flag' if item.photo_flag }}"><p><strong>Photo cross-check: {{ photo_status[c.status] }}</strong></p><p>{{ c.reason }}</p>
+  {% if item.photo_flag and c.status != 'not_checked' %}<p>This doesn't change the rating or label. <a href="{{ url_for('room', number=number) }}">Edit the note or photo</a></p>{% endif %}</div>{% endif %}
+  {% if item.result == 'cant_compare' %}<p class="plain">{{ item.explanation }} No label is suggested.</p>{% endif %}
+  {% if item.result == 'better' %}<p class="plain">This is an improvement, so it needs no label.</p>{% endif %}
+  {% if item.new_note %}<p class="plain"><strong>Same rating, new note: please review.</strong> Add a label only if you think it needs one.</p>{% endif %}
+  {% if item.can_label %}
+  {% set s = item.suggestion %}
+  {% if s %}
+    <div class="suggestion {{ s.status }}">
+    {% if s.status == 'ok' %}<p><strong>AI suggests: {{ s.label }}</strong> <span>{{ s.confidence }} confidence</span></p><p>{{ s.reason }}</p><p class="quote">From the note: “{{ s.quote }}”</p>
+    {% else %}<p><strong>{{ 'Needs your review' if s.status == 'needs_review' else 'No AI suggestion' }}</strong></p><p>{{ s.problem }}</p>{% if s.ai_label %}<p>The AI's unconfirmed answer was {{ s.ai_label|lower }}: {{ s.reason }}</p>{% endif %}{% endif %}
+    </div>
+  {% endif %}
+  <form method="post" action="{{ url_for('label', item_id=item.id) }}" class="choose">
+    <span>{{ 'Your label' if item.final_label else 'Choose a label' }}</span>
+    {% for l in config.LABELS %}<button name="label" value="{{ l }}" aria-pressed="{{ 'true' if item.final_label == l else 'false' }}">{{ l }}</button>{% endfor %}
+    {% if item.final_label %}<button name="label" value="" class="clear">Clear</button>{% endif %}
+  </form>
+  {% if item.final_label and s and s.status == 'ok' and s.label != item.final_label %}<p class="changed">You changed this from {{ s.label|lower }}.</p>{% endif %}
+  {% endif %}
+</article>
+{% endfor %}
+{% set quiet = list|selectattr('result','equalto','same')|rejectattr('show')|map(attribute='name')|join(', ') %}
+{% if quiet %}<p class="quiet">No change: {{ quiet }}</p>{% endif %}
+{% set missing = list|selectattr('result','equalto','not_entered')|map(attribute='name')|join(', ') %}
+{% if missing %}<p class="quiet">Not entered yet: {{ missing }}. <a href="{{ url_for('room', number=number) }}">Enter this room</a></p>{% endif %}
+</section>
+{% endfor %}
+<p><a class="button" href="/report">Open the report</a></p>
+<script>
+document.querySelectorAll('.ask').forEach(form => form.addEventListener('submit', event => {
+  const button = event.target.querySelector('button'); button.disabled = true; button.textContent = 'Checking…';
+}));
+</script>
+{% endblock %}

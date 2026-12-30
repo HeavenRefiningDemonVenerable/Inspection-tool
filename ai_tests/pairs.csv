@@ -1,0 +1,10 @@
+id,item,move_in,move_out,kind,expected_changes,note,expected_status,ready
+P1,Entrance walls,photos/scuffs_before.jpg,photos/scuffs_after.jpg,change,one dark scuff,A few small scuffs near the hooks,,yes
+P2,Kitchen tap,photos/tap_before.jpg,photos/tap_after.jpg,change,water running from the tap;wet basin,Slow drip from a worn washer,agrees,yes
+P3,Bathroom sink,photos/sink_before.jpg,photos/sink_after.jpg,change,small dark chips or cracks above the drain;faint crack line,"New chip on the edge of the sink, 1 cm",not_in_note,yes
+P4,Floor,photos/floor_before.jpg,photos/floor_after.jpg,change,one coin-sized mark,,not_in_note,yes
+P5,Bedroom wall,photos/pin_before.jpg,photos/pin_after.jpg,change,white pin gone;tiny hole left,"White pin removed, tiny hole left",agrees,yes
+P6,Entrance walls,photos/scuffs_before.jpg,photos/wall_same.jpg,no_change,,,agrees,yes
+P8,Kitchen tap,photos/tap_before.jpg,photos/tap_same.jpg,no_change,,Makes a loud rattle when turned on,not_visible,yes
+P9,Floor,photos/floor_before.jpg,photos/floor_blurry.jpg,blurry,,,cant_tell,yes
+P10,Entrance walls,photos/wall_above_hooks.jpg,photos/wall_below_hooks.jpg,different_spot,,,cant_tell,yes

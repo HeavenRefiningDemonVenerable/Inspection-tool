@@ -1,0 +1,11 @@
+id,expected,reviewed_by_person,comment
+U1,Normal wear,yes,
+U2,Damage,yes,
+U3,Maintenance,yes,
+U4,Normal wear,yes,
+U5,Damage,yes,
+U6,Maintenance,yes,
+U7,Damage,yes,
+U8,Maintenance,yes,Could also be normal wear. The person chose Maintenance.
+U9,Damage,yes,
+U10,Maintenance,yes,Safety item.

@@ -1,0 +1,25 @@
+{% macro rating(value) %}{% if value %}<span class="rating">{{ value }} <small>{{ config.RATINGS[value] }}</small></span>{% else %}<span class="rating none">No rating</span>{% endif %}{% endmacro %}
+
+{% macro badge(item) %}
+{%- set names = {'worse':'Got worse','better':'Got better','same':'Same rating','cant_compare':"Can't be compared",'not_entered':'Not entered'} -%}
+{% if item.urgent %}<span class="badge urgent">Urgent: unsafe</span>{% endif %}
+<span class="badge {{ item.result }}">{{ names[item.result] }}</span>
+{% endmacro %}
+
+{% macro before_after(item) %}
+<div class="pair">
+  <div><h4>Move-in, {{ config.MOVE_IN_DATE }}</h4>{{ rating(item.rating) }}<p>{{ item.note or 'No note' }}</p></div>
+  <div><h4>Move-out, {{ config.MOVE_OUT_DATE }}</h4>
+  {% if item.move_out %}{{ rating(item.move_out.rating) }}<p>{{ item.move_out.note or 'No note' }}</p>{% else %}<p>Not entered</p>{% endif %}</div>
+</div>
+{% endmacro %}
+
+{% macro photos(item, source) %}
+{% if item.move_in_photo or item.move_out_photo %}
+<div class="pair photos">
+  {% for path, when, day, credit in [(item.move_in_photo, 'Move-in', config.MOVE_IN_DATE, item.photo_credits.move_in), (item.move_out_photo, 'Move-out', config.MOVE_OUT_DATE, item.photo_credits.move_out)] %}
+  <figure>{% if path %}<img src="{{ source(path) }}" alt="{{ item.name }} at {{ when|lower }}">{% else %}<div class="nophoto">No {{ when|lower }} photo</div>{% endif %}<figcaption>{{ when }}, {{ day }}{% if path and credit %}<br><strong>{{ credit }}</strong>{% endif %}</figcaption></figure>
+  {% endfor %}
+</div>
+{% endif %}
+{% endmacro %}

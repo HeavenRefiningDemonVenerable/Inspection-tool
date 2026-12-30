@@ -1,0 +1,86 @@
+{% extends "base.html" %}{% import "_parts.html" as p with context %}
+{% block title %}{{ name }}{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>{{ name }}</h1>
+<p class="lead">Move-out, {{ config.MOVE_OUT_DATE }}</p>
+{% if saved %}<p class="notice good" role="status">Saved. {% if number + 1 < room_count %}<a href="{{ url_for('room', number=number+1) }}">Next room</a>{% else %}<a href="/review">Review changes</a>{% endif %}</p>{% endif %}
+{% if problems %}<p class="notice bad" role="alert">Your ratings and notes were saved, but a photo was not. See below.</p>{% endif %}
+{% if unchecked %}<form method="post" action="{{ url_for('check_photos', number=number) }}" class="ask"><p>Check {{ 'the new photos' if unchecked != 1 else 'the new photo' }} before you leave the room. {{ 'They are' if unchecked != 1 else 'It is' }} sent to Claude, made by Anthropic, with any move-in photo and the item name. Save any changes first.</p><button class="button">Check photos</button></form>{% endif %}
+<form id="entry" method="post" action="{{ url_for('room', number=number) }}" enctype="multipart/form-data">
+{% for item in items %}
+{% set out = item.move_out or {} %}
+<fieldset>
+  <legend>{{ item.name }}</legend>
+  <p class="was">At move-in: {% if item.rating %}{{ item.rating }} {{ config.RATINGS[item.rating]|lower }}{% else %}no rating{% endif %}{% if item.note %}. {{ item.note }}{% endif %}</p>
+  {% if problems[item.id] %}<p class="error">{{ problems[item.id] }}</p>{% endif %}
+  {% set r = item.retake %}
+  {% if r %}<p class="retake {{ r.status }}">{% if r.status == 'retake' %}<strong>Please retake the move-out photo.</strong> {{ r.reason }}{% elif r.status == 'ok' %}Move-out photo is usable.{% else %}{{ r.reason }}{% endif %}</p>{% endif %}
+  <details class="voice" data-item="{{ item.id }}"><summary>Speak instead of typing</summary>
+    <label>Say the rating and what you see<textarea rows="3" maxlength="2000" placeholder="Tap here, then the microphone on your keyboard"></textarea></label>
+    <p>These words and the item name are sent to Claude, made by Anthropic.</p>
+    <button type="button" class="button quiet">Fill in rating and note</button>
+    <p class="said" role="status"></p><button type="button" class="undo" hidden>Undo</button>
+  </details>
+  <div class="scale" role="radiogroup" aria-label="Move-out rating for {{ item.name }}">
+    {% for value, word in config.RATINGS.items() %}
+    <label><input type="radio" name="rating_{{ item.id }}" value="{{ value }}" {% if out.rating == value %}checked{% endif %}><span><b>{{ value }}</b>{{ word }}</span></label>
+    {% endfor %}
+    <label class="skip"><input type="radio" name="rating_{{ item.id }}" value="" {% if not out.rating %}checked{% endif %}><span>Not checked</span></label>
+  </div>
+  <label class="field">Note<textarea name="note_{{ item.id }}" rows="2" placeholder="What do you see?">{{ out.note or '' }}</textarea></label>
+  <div class="pair uploads">
+  {% for when, words, path in [('move_out', 'Move-out photo', item.move_out_photo), ('move_in', 'Move-in photo', item.move_in_photo)] %}
+    <label class="upload"><img {% if path %}src="{{ url_for('photo', name=path.name) }}"{% else %}hidden{% endif %} alt=""><span>{{ 'Replace' if path else 'Add' }} {{ words|lower }}</span><input type="file" accept="image/jpeg,image/png" name="{{ when }}_photo_{{ item.id }}"></label>
+  {% endfor %}
+  </div>
+  {% set credits = item.photo_credits %}
+  <details class="credits" {% if credits.move_out or credits.move_in %}open{% endif %}><summary>Did someone else take a photo?</summary>
+    <p>Type the credit they ask for. It appears beside the photo in the review and the report.</p>
+    <label>Move-out photo credit<input type="text" name="move_out_credit_{{ item.id }}" value="{{ credits.move_out or '' }}"></label>
+    <label>Move-in photo credit<input type="text" name="move_in_credit_{{ item.id }}" value="{{ credits.move_in or '' }}"></label>
+  </details>
+</fieldset>
+{% endfor %}
+<div class="savebar"><button class="button">Save {{ name|lower }}</button></div>
+</form>
+</div>
+<script>
+// Voice notes: send the words, then fill in the rating and note for the person to check.
+document.querySelectorAll('.voice').forEach(box => {
+  const id = box.dataset.item, [words, fill, said, undo] = ['textarea', '.button', '.said', '.undo'].map(s => box.querySelector(s));
+  const note = document.querySelector(`[name=note_${id}]`);
+  const rating = () => document.querySelector(`[name=rating_${id}]:checked`);
+  const pick = value => { document.querySelector(`[name=rating_${id}][value="${value}"]`).checked = true; };
+  let before;
+  fill.addEventListener('click', async () => {
+    fill.disabled = true; fill.textContent = 'Reading…'; said.textContent = '';
+    try {
+      const reply = await fetch(`/voice-note/${id}`, {method: 'POST', body: new URLSearchParams({words: words.value})});
+      if (!reply.ok) throw new Error(reply.status);
+      const answer = await reply.json();
+      if (answer.status === 'ok') {
+        before = {note: note.value, rating: rating().value};
+        if (answer.note) note.value = answer.note;
+        if (answer.rating) pick(answer.rating);
+        undo.hidden = false;
+      }
+      said.textContent = answer.message;
+    } catch { said.textContent = 'Not filled in: the tool could not be reached. You can still tap a rating and type the note.'; }
+    fill.disabled = false; fill.textContent = 'Fill in rating and note';
+  });
+  undo.addEventListener('click', () => { note.value = before.note; pick(before.rating); undo.hidden = true; said.textContent = 'Undone.'; });
+});
+// Show a preview as soon as a photo is picked, and block double taps on Save.
+document.querySelectorAll('input[type=file]').forEach(input => input.addEventListener('change', () => {
+  const image = input.parentElement.querySelector('img');
+  if (input.files[0]) { image.src = URL.createObjectURL(input.files[0]); image.hidden = false; }
+}));
+document.querySelector('.ask')?.addEventListener('submit', event => {
+  const button = event.target.querySelector('button'); button.disabled = true; button.textContent = 'Checking…';
+});
+document.querySelector('#entry').addEventListener('submit', event => {
+  const button = event.target.querySelector('.savebar button'); button.disabled = true; button.textContent = 'Saving…';
+});
+</script>
+{% endblock %}

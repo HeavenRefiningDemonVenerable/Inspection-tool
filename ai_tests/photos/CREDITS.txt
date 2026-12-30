@@ -1,0 +1,6 @@
+sink_before.jpg and sink_after.jpg
+Photos: Prudent Reviews, https://prudentreviews.com/cracked-porcelain-sink/
+Used with permission for this hackathon project. Show the credit wherever the photos are displayed.
+On the website these show a sink before and after a repair. Here the order is reversed: the repaired sink stands in for move-in and the cracked sink for move-out.
+
+All other photos in this folder were taken by the entrant for this project. Some were staged.
