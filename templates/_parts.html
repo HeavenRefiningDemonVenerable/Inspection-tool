@@ -6,20 +6,33 @@
 <span class="badge {{ item.result }}">{{ names[item.result] }}</span>
 {% endmacro %}
 
-{% macro before_after(item) %}
+{% macro track(item) %}
+{% set a, b = item.rating, item.move_out.rating if item.move_out else None %}
+<div class="track{{ ' urgent' if item.urgent }}" role="img" aria-label="Rated {{ a or 'nothing' }} at move-in and {{ b or 'nothing' }} at move-out, out of 5"><span>{{ a or '?' }} <em>to</em> {{ b or '?' }}</span>
+<div>{% for n in range(1, 6) %}<i{% if a and b %} class="{% if n <= a and n <= b %}kept{% elif n <= a %}lost{% elif n <= b %}gained{% endif %}"{% endif %}></i>{% endfor %}</div></div>
+{% endmacro %}
+
+{# Move-in on the left, move-out on the right: photo, rating and note. #}
+{% macro before_after(item, source) %}
+{% set out = item.move_out %}
 <div class="pair">
-  <div><h4>Move-in, {{ config.MOVE_IN_DATE }}</h4>{{ rating(item.rating) }}<p>{{ item.note or 'No note' }}</p></div>
-  <div><h4>Move-out, {{ config.MOVE_OUT_DATE }}</h4>
-  {% if item.move_out %}{{ rating(item.move_out.rating) }}<p>{{ item.move_out.note or 'No note' }}</p>{% else %}<p>Not entered</p>{% endif %}</div>
+  {% for path, when, day, credit, side in [(item.move_in_photo, 'Move-in', config.MOVE_IN_DATE, item.photo_credits.move_in, item), (item.move_out_photo, 'Move-out', config.MOVE_OUT_DATE, item.photo_credits.move_out, out)] %}
+  <div>
+    {% if item.move_in_photo or item.move_out_photo %}<figure>{% if path %}<img src="{{ source(path) }}" alt="{{ item.name }} at {{ when|lower }}">{% else %}<div class="nophoto">No {{ when|lower }} photo</div>{% endif %}{% if path and credit %}<figcaption><strong>{{ credit }}</strong></figcaption>{% endif %}</figure>{% endif %}
+    <h4>{{ when }}, {{ day }}</h4>
+    {% if side %}{{ rating(side.rating) }}<p>{{ side.note or 'No note' }}</p>{% else %}<p>Not entered</p>{% endif %}
+  </div>
+  {% endfor %}
 </div>
 {% endmacro %}
 
-{% macro photos(item, source) %}
-{% if item.move_in_photo or item.move_out_photo %}
-<div class="pair photos">
-  {% for path, when, day, credit in [(item.move_in_photo, 'Move-in', config.MOVE_IN_DATE, item.photo_credits.move_in), (item.move_out_photo, 'Move-out', config.MOVE_OUT_DATE, item.photo_credits.move_out)] %}
-  <figure>{% if path %}<img src="{{ source(path) }}" alt="{{ item.name }} at {{ when|lower }}">{% else %}<div class="nophoto">No {{ when|lower }} photo</div>{% endif %}<figcaption>{{ when }}, {{ day }}{% if path and credit %}<br><strong>{{ credit }}</strong>{% endif %}</figcaption></figure>
-  {% endfor %}
+{# The plan is drawn for the seven supplied rooms. Any other set of rooms becomes a simple grid. #}
+{% macro plan(rooms, current=None) %}
+{% set drawn = rooms|list|sort == ['Balcony', 'Bathroom', 'Bedroom', 'Entrance', 'Kitchen', 'Laundry closet', 'Living room'] %}
+<div class="plan{{ ' drawn' if drawn }}">
+{% for name, items in rooms.items() %}
+{% set done = items|selectattr('move_out')|list|length %}{% set unsafe = items|selectattr('urgent')|list|length %}{% set area = name|lower|replace(' ', '-') %}
+<a href="{{ url_for('room', number=loop.index0) }}" class="{{ area if drawn }}{{ ' done' if done == items|length }}"{% if drawn %} style="grid-area:{{ area }}"{% endif %}{% if current == loop.index0 %} aria-current="page"{% endif %}><b>{{ name }}</b><span>{% if done == items|length %}Entered{% elif done %}{{ done }} of {{ items|length }}{% else %}{{ items|length }} item{{ 's' if items|length != 1 }}{% endif %}</span>{% if unsafe %}<span class="{{ 'unsafe' if done == items|length }}">{{ unsafe }} unsafe</span>{% endif %}</a>
+{% endfor %}
 </div>
-{% endif %}
 {% endmacro %}

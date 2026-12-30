@@ -1,9 +1,10 @@
 {% extends "base.html" %}{% import "_parts.html" as p with context %}
 {% block title %}{{ name }}{% endblock %}
 {% block content %}
-<div class="narrow">
-<h1>{{ name }}</h1>
-<p class="lead">Move-out, {{ config.MOVE_OUT_DATE }}</p>
+<div class="walk">
+<aside>{{ p.plan(rooms, number) }}<p class="plannote">Sketch only, not the real layout.</p></aside>
+<div>
+<header class="roomhead"><h1>{{ name }}</h1><p>Room {{ number + 1 }} of {{ room_count }}. Move-out, {{ config.MOVE_OUT_DATE }}</p></header>
 {% if saved %}<p class="notice good" role="status">Saved. {% if number + 1 < room_count %}<a href="{{ url_for('room', number=number+1) }}">Next room</a>{% else %}<a href="/review">Review changes</a>{% endif %}</p>{% endif %}
 {% if problems %}<p class="notice bad" role="alert">Your ratings and notes were saved, but a photo was not. See below.</p>{% endif %}
 {% if unchecked %}<form method="post" action="{{ url_for('check_photos', number=number) }}" class="ask"><p>Check {{ 'the new photos' if unchecked != 1 else 'the new photo' }} before you leave the room. {{ 'They are' if unchecked != 1 else 'It is' }} sent to Claude, made by Anthropic, with any move-in photo and the item name. Save any changes first.</p><button class="button">Check photos</button></form>{% endif %}
@@ -44,6 +45,7 @@
 {% endfor %}
 <div class="savebar"><button class="button">Save {{ name|lower }}</button></div>
 </form>
+</div>
 </div>
 <script>
 // Voice notes: send the words, then fill in the rating and note for the person to check.

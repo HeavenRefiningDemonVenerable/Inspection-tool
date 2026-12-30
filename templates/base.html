@@ -9,9 +9,10 @@
 <body>
 {% if not saved_copy %}
 <nav>
-  <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Rooms</a>
-  <a href="/review" {% if request.path == '/review' %}aria-current="page"{% endif %}>Review</a>
-  <a href="/report" {% if request.path == '/report' %}aria-current="page"{% endif %}>Report</a>
+  <a class="brand" href="/" aria-label="Inspection, home"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><path d="M9 23.500H2.500V2.500h21v21H16M13 2.500v9h4M2.500 14H8"/></svg><span>Move-in, move-out</span></a>
+  <a class="tab" href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Rooms</a>
+  <a class="tab" href="/review" {% if request.path == '/review' %}aria-current="page"{% endif %}>Review</a>
+  <a class="tab" href="/report" {% if request.path == '/report' %}aria-current="page"{% endif %}>Report</a>
 </nav>
 {% endif %}
 <main>{% block content %}{% endblock %}</main>

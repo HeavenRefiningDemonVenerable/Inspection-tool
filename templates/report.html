@@ -2,12 +2,14 @@
 {% block title %}Inspection report, {{ config.PROPERTY }}{% endblock %}
 {% block content %}
 <div class="report">
-<h1>Move-in and move-out report</h1>
-<p class="lead">{{ config.PROPERTY }}. Moved in {{ config.MOVE_IN_DATE }}. Moved out {{ config.MOVE_OUT_DATE }}.</p>
+<header class="band"><h1>Move-in and move-out report</h1>
+<p class="lead">{{ config.PROPERTY }}</p>
+<dl class="dates"><div><dt>Moved in</dt><dd>{{ config.MOVE_IN_DATE }}</dd></div><div><dt>Moved out</dt><dd>{{ config.MOVE_OUT_DATE }}</dd></div></dl></header>
 {% if totals.not_entered or totals.to_label %}<p class="notice bad"><strong>Not finished.</strong> {% if totals.not_entered %}{{ totals.not_entered }} item{{ 's have' if totals.not_entered != 1 else ' has' }} no move-out entry. {% endif %}{% if totals.to_label %}{{ totals.to_label }} item{{ 's' if totals.to_label != 1 }} still need{{ 's' if totals.to_label == 1 }} a label chosen by a person.{% endif %}</p>{% endif %}
 {% if not saved_copy %}<p class="actions"><a class="button" href="/report/download">Save as a web page</a> <button class="button quiet" onclick="window.print()">Print or save as PDF</button></p>{% endif %}
 
-<table class="summary"><caption>Summary</caption>
+<div class="topline">
+<div><table class="summary"><caption>Summary</caption>
 <tr><th scope="row">Got worse</th><td>{{ totals.worse }}</td></tr>
 {% for l in config.LABELS %}<tr class="sub"><th scope="row">{{ l }}</th><td>{{ items|selectattr('final_label','equalto',l)|selectattr('result','equalto','worse')|list|length }}</td></tr>{% endfor %}
 {% if totals.to_label %}<tr class="sub"><th scope="row">No label chosen yet</th><td>{{ totals.to_label }}</td></tr>{% endif %}
@@ -16,10 +18,11 @@
 {% if totals.new_note %}<tr class="sub"><th scope="row">With something new in the note</th><td>{{ totals.new_note }}</td></tr>{% endif %}
 <tr><th scope="row">Can't be compared</th><td>{{ totals.cant_compare }}</td></tr>
 {% if totals.not_entered %}<tr><th scope="row">Not entered</th><td>{{ totals.not_entered }}</td></tr>{% endif %}
-</table>
+</table></div>
 
 {% set urgent = items|selectattr('urgent')|list %}
 {% if urgent %}<section class="urgentlist"><h2>Unsafe: deal with these first</h2><ul>{% for i in urgent %}<li><strong>{{ i.room }}, {{ i.name|lower }}.</strong> {{ i.move_out.note or 'No note' }}</li>{% endfor %}</ul></section>{% endif %}
+</div>
 
 <h2>Changes by room</h2>
 {% for name, list in rooms.items() %}
@@ -27,19 +30,18 @@
 {% if changed %}<h3 class="roomname">{{ name }}</h3>{% endif %}
 {% for item in changed %}
 <article>
-  <h4 class="itemname">{{ item.name }}</h4><div class="badges">{{ p.badge(item) }}{% if item.can_label %}<span class="badge final">{% if item.final_label %}Label: {{ item.final_label }}{% elif item.result == 'worse' %}No label chosen yet{% else %}New note, no label{% endif %}</span>{% endif %}</div>
-  {{ p.before_after(item) }}
-  {{ p.photos(item, photo_source) }}
+  <div class="itemhead"><div><h4 class="itemname">{{ item.name }}</h4><div class="badges">{{ p.badge(item) }}{% if item.can_label %}<span class="badge final">{% if item.final_label %}Label: {{ item.final_label }}{% elif item.result == 'worse' %}No label chosen yet{% else %}New note, no label{% endif %}</span>{% endif %}</div></div>{{ p.track(item) }}</div>
+  {{ p.before_after(item, photo_source) }}
 </article>
 {% endfor %}
 {% endfor %}
 
 {% set unknown = items|selectattr('result','equalto','cant_compare')|list %}
 {% if unknown %}<h2>Can't be compared</h2>
-{% for item in unknown %}<article><h4 class="itemname">{{ item.room }}, {{ item.name|lower }}</h4><p class="plain">{{ item.explanation }}</p>{{ p.before_after(item) }}{{ p.photos(item, photo_source) }}</article>{% endfor %}{% endif %}
+{% for item in unknown %}<article><h4 class="itemname">{{ item.room }}, {{ item.name|lower }}</h4><p class="hint">{{ item.explanation }}</p>{{ p.before_after(item, photo_source) }}</article>{% endfor %}{% endif %}
 
 {% set same = items|selectattr('result','equalto','same')|rejectattr('new_note')|list %}
-{% if same %}<h2>No change</h2>{% for item in same %}<article><h4 class="itemname">{{ item.room }}, {{ item.name|lower }}</h4><p class="plain">{{ item.explanation }}{% if item.move_out.note %} {{ item.move_out.note }}.{% endif %}</p>{{ p.photos(item, photo_source) }}</article>{% endfor %}{% endif %}
+{% if same %}<h2>No change</h2>{% for item in same %}<article><h4 class="itemname">{{ item.room }}, {{ item.name|lower }}</h4><p class="plain">{{ item.explanation }}{% if item.move_out.note %} {{ item.move_out.note }}.{% endif %}</p>{% if item.move_in_photo or item.move_out_photo %}<div class="plain">{{ p.before_after(item, photo_source) }}</div>{% endif %}</article>{% endfor %}{% endif %}
 
 <footer><p>Every label shown was chosen by a person. AI only made suggestions. This report does not say who pays and is not legal advice.</p><p>The apartment, tenant and results are made up. {{ config.PHOTO_NOTE }}</p></footer>
 </div>

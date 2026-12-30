@@ -109,8 +109,9 @@ def room(number):
             storage.save(entries)
         if not problems:
             return redirect(url_for("room", number=number, saved=1))
-        name, items = list(by_room(build_items()).items())[number]
-    return render_template("room.html", name=name, items=items, number=number, room_count=len(rooms),
+        rooms = list(by_room(build_items()).items())
+        name, items = rooms[number]
+    return render_template("room.html", rooms=dict(rooms), name=name, items=items, number=number, room_count=len(rooms),
                            problems=problems, saved=request.args.get("saved"),
                            unchecked=sum(needs_retake_check(i) for i in items))
 

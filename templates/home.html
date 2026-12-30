@@ -1,9 +1,18 @@
 {% extends "base.html" %}{% import "_parts.html" as p with context %}
 {% block title %}Move-in record{% endblock %}
 {% block content %}
+{% set total_items = rooms.values()|map('length')|sum %}
+<header class="band"><div class="hero">
+<div>
 <h1>{{ config.PROPERTY }}</h1>
-<p class="lead">Moved in {{ config.MOVE_IN_DATE }}. Moved out {{ config.MOVE_OUT_DATE }}. Pick a room to enter its move-out.</p>
-{% if phone_address %}<p class="hint wide">To use a phone on the same Wi-Fi, open <strong>{{ phone_address }}</strong></p>{% endif %}
+<p class="lead">Pick a room to enter its move-out.</p>
+<dl class="dates"><div><dt>Moved in</dt><dd>{{ config.MOVE_IN_DATE }}</dd></div><div><dt>Moved out</dt><dd>{{ config.MOVE_OUT_DATE }}</dd></div><div><dt>Move-out entered</dt><dd>{{ total_items - totals.not_entered }} of {{ total_items }}</dd></div></dl>
+{% if phone_address %}<p class="phone">To use a phone on the same Wi-Fi, open <strong>{{ phone_address }}</strong></p>{% endif %}
+</div>
+<div>{{ p.plan(rooms) }}<p class="plannote">A room turns white when its move-out is entered. Sketch only, not the real layout.</p></div>
+</div></header>
+<div class="sectionhead"><h2>Move-in record</h2><p>What each room was like on {{ config.MOVE_IN_DATE }}. 5 is excellent, 1 is unsafe.</p></div>
+<div class="rooms">
 {% for name, items in rooms.items() %}
 {% set done = items|selectattr('move_out')|list|length %}
 <section class="room">
@@ -16,4 +25,5 @@
   </ul>
 </section>
 {% endfor %}
+</div>
 {% endblock %}

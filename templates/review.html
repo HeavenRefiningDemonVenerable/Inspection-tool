@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% import "_parts.html" as p with context %}
 {% block title %}Review changes{% endblock %}
 {% block content %}
-<h1>What changed</h1>
-<p class="lead">{{ totals.worse }} got worse, {{ totals.better }} got better, {{ totals.same }} kept the same rating, {{ totals.cant_compare }} can't be compared{% if totals.not_entered %}, {{ totals.not_entered }} not entered yet{% endif %}.</p>
+<header class="band"><h1>What changed</h1>
+<ul class="tally"><li><b>{{ totals.worse }}</b><span>got worse</span></li><li><b>{{ totals.better }}</b><span>got better</span></li><li><b>{{ totals.same }}</b><span>same rating</span></li><li><b>{{ totals.cant_compare }}</b><span>can't be compared</span></li>{% if totals.not_entered %}<li><b>{{ totals.not_entered }}</b><span>not entered yet</span></li>{% endif %}</ul></header>
 {% set urgent = items|selectattr('urgent')|list %}
 {% if urgent %}<div class="notice bad"><strong>Unsafe, deal with these first:</strong> {% for i in urgent %}<a href="#item{{ i.id }}">{{ i.room }}, {{ i.name|lower }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}
 {% if waiting %}
@@ -14,15 +14,17 @@
 {% set flagged = items|selectattr('photo_flag')|list %}
 {% if flagged %}<div class="notice check"><strong>Photo cross-check, look at these:</strong><ul>{% for i in flagged %}<li><a href="#item{{ i.id }}">{{ i.room }}, {{ i.name|lower }}</a>: {{ photo_status[i.photo_check.status]|lower }}</li>{% endfor %}</ul></div>{% endif %}
 
+<div class="desk">
+<aside class="jump" aria-label="Rooms">{% for name, list in rooms.items() %}<a href="#room{{ loop.index0 }}">{{ name }} <span>{{ list|selectattr('show')|list|length }}</span></a>{% endfor %}</aside>
+<div>
 {% for name, list in rooms.items() %}
 {% set number = loop.index0 %}
 {% set shown = list|selectattr('show')|sort(attribute='photo_flag', reverse=true) %}
-<section class="reviewroom"><h2>{{ name }}</h2>
+<section class="reviewroom" id="room{{ number }}"><h2>{{ name }}</h2>
 {% for item in shown|sort(attribute='urgent', reverse=true) %}
 <article id="item{{ item.id }}">
-  <h3>{{ item.name }} <small>{{ item.age }}</small></h3><div class="badges">{{ p.badge(item) }}</div>
-  {{ p.before_after(item) }}
-  {{ p.photos(item, photo_url) }}
+  <div class="itemhead"><div><h3>{{ item.name }} <small>{{ item.age }}</small></h3><div class="badges">{{ p.badge(item) }}</div></div>{{ p.track(item) }}</div>
+  {{ p.before_after(item, photo_url) }}
   {% set c = item.photo_check %}
   {% if c %}<div class="photocheck{{ ' flag' if item.photo_flag }}"><p><strong>Photo cross-check: {{ photo_status[c.status] }}</strong></p><p>{{ c.reason }}</p>
   {% if item.photo_flag and c.status != 'not_checked' %}<p>This doesn't change the rating or label. <a href="{{ url_for('room', number=number) }}">Edit the note or photo</a></p>{% endif %}</div>{% endif %}
@@ -31,6 +33,7 @@
   {% if item.new_note %}<p class="plain"><strong>Same rating, new note: please review.</strong> Add a label only if you think it needs one.</p>{% endif %}
   {% if item.can_label %}
   {% set s = item.suggestion %}
+  <div class="decide">
   {% if s %}
     <div class="suggestion {{ s.status }}">
     {% if s.status == 'ok' %}<p><strong>AI suggests: {{ s.label }}</strong> <span>{{ s.confidence }} confidence</span></p><p>{{ s.reason }}</p><p class="quote">From the note: “{{ s.quote }}”</p>
@@ -41,8 +44,9 @@
     <span>{{ 'Your label' if item.final_label else 'Choose a label' }}</span>
     {% for l in config.LABELS %}<button name="label" value="{{ l }}" aria-pressed="{{ 'true' if item.final_label == l else 'false' }}">{{ l }}</button>{% endfor %}
     {% if item.final_label %}<button name="label" value="" class="clear">Clear</button>{% endif %}
+    {% if item.final_label and s and s.status == 'ok' and s.label != item.final_label %}<p class="changed">You changed this from {{ s.label|lower }}.</p>{% endif %}
   </form>
-  {% if item.final_label and s and s.status == 'ok' and s.label != item.final_label %}<p class="changed">You changed this from {{ s.label|lower }}.</p>{% endif %}
+  </div>
   {% endif %}
 </article>
 {% endfor %}
@@ -52,7 +56,9 @@
 {% if missing %}<p class="quiet">Not entered yet: {{ missing }}. <a href="{{ url_for('room', number=number) }}">Enter this room</a></p>{% endif %}
 </section>
 {% endfor %}
-<p><a class="button" href="/report">Open the report</a></p>
+<p class="next"><a class="button" href="/report">Open the report</a></p>
+</div>
+</div>
 <script>
 document.querySelectorAll('.ask').forEach(form => form.addEventListener('submit', event => {
   const button = event.target.querySelector('button'); button.disabled = true; button.textContent = 'Checking…';
