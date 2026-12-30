@@ -201,6 +201,17 @@ class Pages(unittest.TestCase):
         with self.assertRaises(RecordError):
             load_move_in(Path("missing.xlsx"))
 
+    def test_saved_inspection_opens_once_and_replaces_nothing(self):
+        folder = Path(tempfile.mkdtemp())
+        saved, mine = folder / "saved", folder / "mine"
+        saved.mkdir()
+        (saved / "inspection.json").write_text("{}", encoding="utf-8")
+        with patch.object(storage, "SAVED_INSPECTION", saved), patch.object(storage, "SAVE_FOLDER", mine):
+            self.assertTrue(storage.open_saved_inspection())
+            (mine / "inspection.json").write_text('{"1": {}}', encoding="utf-8")
+            self.assertFalse(storage.open_saved_inspection())
+            self.assertIn("1", (mine / "inspection.json").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -10,6 +10,10 @@ RECORD_FILE = HERE / "data" / "inspection_record.xlsx"
 # Everything entered during the move-out is saved here, photos included.
 SAVE_FOLDER = Path(os.environ.get("INSPECTION_FOLDER", HERE / "inspection"))
 
+# A finished inspection that comes with the tool. The first start copies it into
+# SAVE_FOLDER, so people edit the copy and this one stays as it was.
+SAVED_INSPECTION = HERE / "saved_inspection"
+
 # From the "Read first" tab. The apartment, tenant and results are made up.
 PROPERTY = "Apartment 210, Maple Court"
 MOVE_IN_DATE = "2024-09-01"

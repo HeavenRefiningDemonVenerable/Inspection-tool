@@ -1,12 +1,13 @@
 """Save what the property manager enters: one JSON file and a folder of photos."""
 import json
 import os
+import shutil
 import threading
 import uuid
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from config import SAVE_FOLDER
+from config import SAVE_FOLDER, SAVED_INSPECTION
 
 DATA_FILE = SAVE_FOLDER / "inspection.json"
 PHOTO_FOLDER = SAVE_FOLDER / "photos"
@@ -15,6 +16,18 @@ lock = threading.RLock()  # stops two saves from overwriting each other
 
 class PhotoError(Exception):
     """The photo can't be used. The message is shown to the person."""
+
+
+def open_saved_inspection():
+    """On the first start, copy in the finished inspection that comes with the tool.
+
+    It never replaces anything: if there is already an inspection, it does nothing.
+    Returns True if it copied one.
+    """
+    if SAVE_FOLDER.exists() or not (SAVED_INSPECTION / "inspection.json").exists():
+        return False
+    shutil.copytree(SAVED_INSPECTION, SAVE_FOLDER)
+    return True
 
 
 def load():

@@ -34,6 +34,16 @@ Open http://localhost:5000 on the computer. The tool also prints an address for 
 
 Without a key everything works except the AI label suggestions, photo checks and voice notes. The tool says so and never makes one up.
 
+## It opens with a finished inspection
+
+The first start opens the entrant's own saved inspection: all 26 move-out entries, three pairs of photos, the AI's label suggestions and the labels the entrant chose. All of it was entered or produced in the tool beforehand, not when the tool starts. `inspection-report.html` is the report from these same entries. Photo cross-check results are not saved in it, so press **Cross-check photos** to see them. That needs a key.
+
+You can change anything. Your edits go in a new `inspection` folder, and the original in `saved_inspection` stays as it was.
+
+- **Start with nothing entered:** `python app.py --empty` (Windows: `.venv\Scripts\python app.py --empty`)
+- **Ask the AI for labels again:** change an item's rating or note, save, then press **Suggest labels** on Review
+- **Go back to the original entries:** stop the tool, delete the `inspection` folder and start it again
+
 ## Demo steps
 
 1. **Rooms** shows the move-in record by room, loaded from `data/inspection_record.xlsx`.
@@ -43,7 +53,7 @@ Without a key everything works except the AI label suggestions, photo checks and
 5. **Extra, voice notes:** in a room, open **Speak instead of typing**, tap the box, then use the microphone on your phone's keyboard. Say the rating and what you see. Press **Fill in rating and note**, check both, then save.
 6. **Report** is the finished report, with photos from both dates. Save it as a web page or print it to PDF.
 
-To add an item, add a row to the Move-in tab with a new item number, save the file and refresh the page. To start over, delete the `inspection` folder.
+To add an item, add a row to the Move-in tab with a new item number, save the file and refresh the page. To start over, see the section above.
 
 ## How it works
 
@@ -54,7 +64,7 @@ To add an item, add a row to the Move-in tab with a new item number, save the fi
 | `labels.py` | Asks the AI for a label and checks the answer |
 | `photo_check.py` | Asks the AI about the photos and checks the answers |
 | `voice_notes.py` | Turns spoken words into a rating and note, and checks the answer |
-| `storage.py` | Saves entries and photos in the `inspection` folder |
+| `storage.py` | Saves entries and photos in the `inspection` folder, and opens the saved inspection on the first start |
 | `app.py`, `templates/` | The pages |
 
 ## What the AI does, and how it is checked
@@ -104,7 +114,7 @@ The phone's keyboard turns speech into text, and AI sorts that text into a ratin
 
 ## Test results
 
-`python -m unittest discover tests` runs 26 checks with no key or internet. They cover the photo cross-check, voice notes and all 26 supplied items: 18 worse, 1 better, 5 same rating, 2 can't be compared. The AI answers in those checks are stand-ins.
+`python -m unittest discover tests` runs 27 checks with no key or internet. They cover the photo cross-check, voice notes and all 26 supplied items: 18 worse, 1 better, 5 same rating, 2 can't be compared. The AI answers in those checks are stand-ins.
 
 **AI labels, one full run on 2026-12-29 with the real AI:**
 

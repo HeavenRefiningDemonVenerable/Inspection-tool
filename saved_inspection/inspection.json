@@ -1,0 +1,454 @@
+{
+  "14": {
+    "move_out": {
+      "rating": 3,
+      "note": "Grout is faded"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Normal wear",
+      "ai_label": "Normal wear",
+      "reason": "The note only mentions faded grout, which fits gradual aging on a bathtub and tiles that were already 10 years old at move-in.",
+      "quote": "Grout is faded",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Normal wear"
+  },
+  "15": {
+    "move_out": {
+      "rating": 2,
+      "note": "Water stain, from the leak reported in unit 310 above"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Maintenance",
+      "ai_label": "Maintenance",
+      "reason": "The move-out note ties the ceiling's water stain to a leak reported in the unit above, not to this tenant's use.",
+      "quote": "Water stain, from the leak reported in unit 310 above",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Maintenance"
+  },
+  "16": {
+    "move_out": {
+      "rating": 4,
+      "note": "Mostly good, slight crack in the sink"
+    },
+    "photo_credits": {
+      "move_in": "Prudent reviews website",
+      "move_out": "Prudent reviews website"
+    },
+    "photos": {
+      "move_in": "item16_move_in_a7f50597.jpg",
+      "move_out": "item16_move_out_e3af01db.jpg"
+    }
+  },
+  "17": {
+    "move_out": {
+      "rating": 2,
+      "note": "Pulled out of the wall, two large holes left"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Damage",
+      "ai_label": "Damage",
+      "reason": "The towel bar was rated excellent at move-in, and the move-out note says it was pulled out of the wall and left two large holes, which goes beyond everyday use.",
+      "quote": "Pulled out of the wall, two large holes left",
+      "confidence": "medium",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "18": {
+    "move_out": {
+      "rating": 2,
+      "note": "Barely turns"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Maintenance",
+      "ai_label": "Maintenance",
+      "reason": "The fan was about 10 years old and already noisy at move-in, and it now barely turns, with no sign of tenant misuse in the notes.",
+      "quote": "Barely turns",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Maintenance"
+  },
+  "1": {
+    "move_out": {
+      "rating": 5,
+      "note": ""
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  },
+  "2": {
+    "move_out": {
+      "rating": 4,
+      "note": "A few small scuffs near the hooks"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "photos": {
+      "move_in": "item2_move_in_0a27563e.jpg",
+      "move_out": "item2_move_out_4f604818.jpg"
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Normal wear",
+      "ai_label": "Normal wear",
+      "reason": "The move-out note describes only a few small scuffs near the hooks after about 27 months, which fits everyday use of painted walls.",
+      "quote": "A few small scuffs near the hooks",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Normal wear"
+  },
+  "3": {
+    "move_out": {
+      "rating": 1,
+      "note": "Alarm is gone only the bracket is left"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Damage",
+      "ai_label": "Damage",
+      "reason": "The alarm was tested and working at move-in, but at move-out the unit is missing and only the bracket remains, which everyday use or age would not cause; the note does not say who removed it.",
+      "quote": "Alarm is gone only the bracket is left",
+      "confidence": "medium",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "4": {
+    "move_out": {
+      "rating": 2,
+      "note": "Deep burn mark, 10 cm wide, in the middle of the room"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Damage",
+      "ai_label": "Damage",
+      "reason": "The laminate had no marks at move-in and now has a deep 10 cm burn mark, which everyday use does not cause.",
+      "quote": "Deep burn mark, 10 cm wide, in the middle of the room",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "5": {
+    "move_out": {
+      "rating": 4,
+      "note": "Six small nail holes from pictures"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Normal wear",
+      "ai_label": "Normal wear",
+      "reason": "The note lists only six small nail holes from hanging pictures after about 27 months, which fits everyday use, and the rating dropped just from 5 to 4.",
+      "quote": "Six small nail holes from pictures",
+      "confidence": "medium",
+      "problem": ""
+    },
+    "final_label": "Normal wear"
+  },
+  "6": {
+    "move_out": {
+      "rating": 2,
+      "note": "Three blind slats snapped off"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Damage",
+      "ai_label": "Damage",
+      "reason": "The move-out note says three blind slats were snapped off, which points to breakage rather than gradual wear, though the note does not say how it happened.",
+      "quote": "Three blind slats snapped off",
+      "confidence": "medium",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "7": {
+    "move_out": {
+      "rating": 2,
+      "note": "Shuts off after a few minutes"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Maintenance",
+      "ai_label": "Maintenance",
+      "reason": "The heater shuts off after a few minutes, which is a working fault, and the note mentions no tenant misuse or physical damage.",
+      "quote": "Shuts off after a few minutes",
+      "confidence": "medium",
+      "problem": ""
+    },
+    "final_label": "Maintenance"
+  },
+  "8": {
+    "move_out": {
+      "rating": 3,
+      "note": "Light scratches"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  },
+  "9": {
+    "move_out": {
+      "rating": 2,
+      "note": "One door torn off its hinge and missing"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Damage",
+      "ai_label": "Damage",
+      "reason": "The move-out note says a cabinet door was torn off its hinge and is missing, which goes beyond everyday use even for 12-year-old cabinets.",
+      "quote": "One door torn off its hinge and missing",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "10": {
+    "move_out": {
+      "rating": 5,
+      "note": ""
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  },
+  "11": {
+    "move_out": {
+      "rating": 2,
+      "note": "Slow drip from worn washer"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "photos": {
+      "move_in": "item11_move_in_2ee17af3.jpg",
+      "move_out": "item11_move_out_729ab4e1.jpg"
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Maintenance",
+      "ai_label": "Maintenance",
+      "reason": "The note says the tap drips slowly because of a worn washer, which is a repair the landlord needs to make on a tap that was already 12 years old at move-in.",
+      "quote": "Slow drip from worn washer",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Maintenance"
+  },
+  "12": {
+    "move_out": {
+      "rating": 5,
+      "note": "New one put in by landlord in May 2026"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  },
+  "13": {
+    "move_out": {
+      "rating": 3,
+      "note": "Dull patch In front of the stove"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Normal wear",
+      "ai_label": "Normal wear",
+      "reason": "The note describes only a dull patch in front of the stove, a spot that gets heavy foot traffic, on vinyl that was already 5 years old at move-in.",
+      "quote": "Dull patch In front of the stove",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Normal wear"
+  },
+  "19": {
+    "move_out": {
+      "rating": 2,
+      "note": "Worn thin along the walkway"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Normal wear",
+      "ai_label": "Normal wear",
+      "reason": "The carpet was already 9 years old and faded at move-in, and the move-out note describes thinning along the walkway, which fits everyday foot traffic.",
+      "quote": "Worn thin along the walkway",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Normal wear"
+  },
+  "20": {
+    "move_out": {
+      "rating": 2,
+      "note": "Fist sized hole in the door"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Damage",
+      "ai_label": "Damage",
+      "reason": "The move-out note describes a fist-sized hole in the door, which is not something everyday use or age would produce.",
+      "quote": "Fist sized hole in the door",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "21": {
+    "move_out": {
+      "rating": 4,
+      "note": ""
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  },
+  "22": {
+    "move_out": {
+      "rating": 3,
+      "note": "Three dents and a long scratch"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  },
+  "23": {
+    "move_out": {
+      "rating": 2,
+      "note": "Wet frame, black spots on the sill"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "needs_review",
+      "label": "needs_review",
+      "ai_label": "Maintenance",
+      "reason": "The note describes a wet frame and black spots on the sill of a window now about 11 years old, which may point to a leak or condensation, but the cause is not stated.",
+      "quote": "Wet frame, black spots on the sill",
+      "confidence": "low",
+      "problem": "The AI is not confident. Please decide."
+    },
+    "final_label": "Damage"
+  },
+  "24": {
+    "move_out": {
+      "rating": 4,
+      "note": "Light scratches on the lid"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Normal wear",
+      "ai_label": "Normal wear",
+      "reason": "The move-out note lists only light scratches on the lid, which fits everyday use of a washer and dryer that was 4 years old at move-in and used for over two more years.",
+      "quote": "Light scratches on the lid",
+      "confidence": "high",
+      "problem": ""
+    },
+    "final_label": "Normal wear"
+  },
+  "25": {
+    "move_out": {
+      "rating": 1,
+      "note": "Loose, moves when you lean on it"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    },
+    "suggestion": {
+      "status": "ok",
+      "label": "Maintenance",
+      "ai_label": "Maintenance",
+      "reason": "The railing was rated good at move-in and is now loose and unsafe, which needs a landlord repair, and the note does not say what caused it.",
+      "quote": "Loose, moves when you lean on it",
+      "confidence": "medium",
+      "problem": ""
+    },
+    "final_label": "Damage"
+  },
+  "26": {
+    "move_out": {
+      "rating": null,
+      "note": "Covered in snow, not checked"
+    },
+    "photo_credits": {
+      "move_in": "",
+      "move_out": ""
+    }
+  }
+}

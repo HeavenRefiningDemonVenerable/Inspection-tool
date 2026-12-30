@@ -1,9 +1,18 @@
-"""Move-in and move-out inspection tool. Start it with: python app.py"""
+"""Move-in and move-out inspection tool. Start it with: python app.py
+
+To start with nothing entered: python app.py --empty
+"""
 import base64
+import os
 import socket
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from flask import Flask, Response, abort, redirect, render_template, request, send_from_directory, url_for
+
+EMPTY = "--empty" in sys.argv
+if EMPTY:  # keep a blank inspection in its own folder, so the other one is untouched
+    os.environ["INSPECTION_FOLDER"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inspection_empty")
 
 import config
 import storage
@@ -262,6 +271,8 @@ def phone_address():
 
 
 if __name__ == "__main__":
+    if not EMPTY and storage.open_saved_inspection():
+        print("\n  Opened the saved inspection that comes with the tool. You can edit it.")
     print(f"\n  On this computer:        http://localhost:{PORT}")
     print(f"  On a phone, same Wi-Fi:  {phone_address() or 'not found'}\n")
     app.run(host="0.0.0.0", port=PORT)
